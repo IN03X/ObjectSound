@@ -1,6 +1,7 @@
 ![ObjectSound — a loudspeaker, a measured receiver, and the corresponding object response](docs/media/cover.jpg)
 
-- 3D Explorer: [Open the online preview](https://in03x.github.io/objectsound-demo/)
+- 3D Explorer: [Open the online preview](https://in03x.github.io/objectsound-demo/?v=20261206-coverage)
+- Hugging Face: [Dataset page (planned)](https://huggingface.co/datasets/IN03X/ObjectSound)
 
 **ObjectSound is a measured acoustic dataset of how objects change the sound reaching a microphone.** Each response compares the received magnitude with and without the object at matched loudspeaker and microphone directions.
 
@@ -12,9 +13,9 @@
 
 ## Visualization
 
-- 3D Explorer: [Open the online preview](https://in03x.github.io/objectsound-demo/)
+- 3D Explorer: [Open the online preview](https://in03x.github.io/objectsound-demo/?v=20261206-coverage)
 
-[![Select a loudspeaker and receiver direction, inspect the response, and compare original and filtered audio](docs/media/explorer.gif)](https://in03x.github.io/objectsound-demo/)
+[![Select a loudspeaker and receiver direction, inspect the response, and compare original and filtered audio](docs/media/explorer.gif)](https://in03x.github.io/objectsound-demo/?v=20261206-coverage)
 
 - Local setup: [Run the explorer locally](docs/visualization.md)
 
@@ -84,7 +85,7 @@ Pass `resolution=2048` to read the full spectrum.
 
 ## Train
 
-Fit ExtraTrees-PCA on one saved split and evaluate held-out responses.
+Training and evaluation use the 256-band responses in `responses_256/`. This example fits ExtraTrees-PCA on one saved split.
 
 ```python
 from objectsound import train_baseline
@@ -101,6 +102,6 @@ Runbang Wang, Zhibin Lin, and Qiuqiang Kong. *ObjectSound: A Dataset of Measured
 
 ## License
 
-The code is available under the [MIT License](LICENSE). Measurement data licensing will be stated in the dataset release.
+The code is available under the [MIT License](LICENSE). The measurement data are available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 - Audio and fonts: [Explorer credits](https://in03x.github.io/objectsound-demo/credits.html)
