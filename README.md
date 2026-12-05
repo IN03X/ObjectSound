@@ -10,9 +10,9 @@
 
 ## Visualization
 
-[Open the 3D explorer](https://objectsound-private-review.dappledpiano6.chatgpt.site) · [Local setup](docs/visualization.md)
+[Open the 3D explorer](https://in03x.github.io/objectsound-demo/) · [Local setup](docs/visualization.md)
 
-[![Select a loudspeaker and receiver direction, inspect the response, and compare original and filtered audio](docs/media/explorer.gif)](https://objectsound-private-review.dappledpiano6.chatgpt.site)
+[![Select a loudspeaker and receiver direction, inspect the response, and compare original and filtered audio](docs/media/explorer.gif)](https://in03x.github.io/objectsound-demo/)
 
 ## Download
 
