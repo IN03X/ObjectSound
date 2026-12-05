@@ -1,7 +1,7 @@
 ![ObjectSound — a loudspeaker, a measured receiver, and the corresponding object response](docs/media/cover.jpg)
 
 - 3D Explorer: [Open the online preview](https://in03x.github.io/objectsound-demo/?v=20261206-coverage)
-- Hugging Face: [Dataset page (planned)](https://huggingface.co/datasets/IN03X/ObjectSound)
+- Hugging Face: [ObjectSound dataset](https://huggingface.co/datasets/IN03X/ObjectSound)
 
 **ObjectSound is a measured acoustic dataset of how objects change the sound reaching a microphone.** Each response compares the received magnitude with and without the object at matched loudspeaker and microphone directions.
 
