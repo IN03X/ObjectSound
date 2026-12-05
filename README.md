@@ -10,9 +10,9 @@
 
 ## Visualization
 
-[Open the 3D explorer locally](http://127.0.0.1:8059/) · [Local setup](docs/visualization.md)
+[Open the 3D explorer](https://objectsound-private-review.dappledpiano6.chatgpt.site) · [Local setup](docs/visualization.md)
 
-[![Select a loudspeaker and receiver direction, inspect the response, and compare original and filtered audio](docs/media/explorer.gif)](http://127.0.0.1:8059/)
+[![Select a loudspeaker and receiver direction, inspect the response, and compare original and filtered audio](docs/media/explorer.gif)](https://objectsound-private-review.dappledpiano6.chatgpt.site)
 
 ## Download
 

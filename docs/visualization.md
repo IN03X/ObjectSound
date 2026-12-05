@@ -2,6 +2,8 @@
 
 [Paper visualization](../viewer/assets/figure-2.png)
 
+[Open the private online explorer](https://objectsound-private-review.dappledpiano6.chatgpt.site) with the site owner's ChatGPT account.
+
 Run `python objectsound.py view` and open [the local 3D explorer](http://127.0.0.1:8059/). Drag the loudspeaker and click a receiver point to see or hear its response.
 
 ## Credits
