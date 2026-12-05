@@ -1,6 +1,6 @@
 ![ObjectSound — a loudspeaker, a measured receiver, and the corresponding object response](docs/media/cover.jpg)
 
-- 3D Explorer: [Open the online preview](https://in03x.github.io/objectsound-demo/?v=20261206-coverage)
+- 3D Explorer: [Open the online preview](https://in03x.github.io/objectsound-demo/)
 - Hugging Face: [ObjectSound dataset](https://huggingface.co/datasets/IN03X/ObjectSound)
 
 **ObjectSound is a measured acoustic dataset of how objects change the sound reaching a microphone.** Each response compares the received magnitude with and without the object at matched loudspeaker and microphone directions.
@@ -13,9 +13,9 @@
 
 ## Visualization
 
-- 3D Explorer: [Open the online preview](https://in03x.github.io/objectsound-demo/?v=20261206-coverage)
+- 3D Explorer: [Open the online preview](https://in03x.github.io/objectsound-demo/)
 
-[![Select a loudspeaker and receiver direction, inspect the response, and compare original and filtered audio](docs/media/explorer.gif)](https://in03x.github.io/objectsound-demo/?v=20261206-coverage)
+[![Select a loudspeaker and receiver direction, inspect the response, and compare original and filtered audio](docs/media/explorer.gif)](https://in03x.github.io/objectsound-demo/)
 
 - Local setup: [Run the explorer locally](docs/visualization.md)
 
@@ -43,7 +43,7 @@ python -m pip install -r requirements.txt
 Extract both ZIP files into `dataset/`. To use [GitHub CLI](https://cli.github.com/), sign in with `gh auth login` and run the following commands.
 
 ```console
-gh release download review-v1 --repo IN03X/ObjectSound --pattern "objectsound-responses-*.zip" --dir dataset
+gh release download review-v1 --repo IN03X/ObjectSound --pattern "objectsound-responses-*.zip" --pattern "LICENSE-DATA.md" --dir dataset
 python -m zipfile -e dataset/objectsound-responses-2048.zip dataset
 python -m zipfile -e dataset/objectsound-responses-256.zip dataset
 ```
@@ -93,7 +93,7 @@ scores = train_baseline("paperbox_0.5m_1152", task="sparse20", fold=0)
 ```
 
 - Benchmarks: [Results and training options](docs/benchmarks.md)
-- ExtraTrees-PCA: [Results for each configuration](docs/benchmarks.md#extratrees-pca-by-configuration)
+- ExtraTrees-PCA: [RMSE by configuration](docs/benchmarks.md#extratrees-pca-by-configuration) · [MAE and split variability](docs/benchmarks.md#extratrees-pca-mae-by-configuration)
 - All 16 baselines: [Per-configuration comparison](docs/benchmark-details.md)
 
 ## Citation

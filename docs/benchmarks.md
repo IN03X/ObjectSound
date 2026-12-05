@@ -16,6 +16,18 @@ The table covers all eligible configurations. Each statistic is summarized by th
 
 RMSE is reported in dB.
 
+### Common nine-configuration comparison
+
+The comparison below uses the same nine configurations for all five tasks. Each entry summarizes three frozen splits per configuration using the same medians as the table above.
+
+| Task | Reference median RMSE (dB) | ExtraTrees-PCA median RMSE (dB) | Reference P90 RMSE (dB) | ExtraTrees-PCA P90 RMSE (dB) |
+| --- | ---: | ---: | ---: | ---: |
+| Held incident sector | 1.785 | 1.197 | 3.933 | 2.427 |
+| Held receiver sector | 1.838 | 1.172 | 4.080 | 2.382 |
+| Sparse pairs · 10% observed | 1.839 | 1.605 | 4.014 | 3.329 |
+| Sparse pairs · 20% observed | 1.839 | 1.529 | 4.013 | 3.054 |
+| Sparse pairs · 40% observed | 1.839 | 1.299 | 4.011 | 2.756 |
+
 ## 16 baseline combinations
 
 This snapshot covers 2,095 of 2,304 eligible fits. Each column uses the configuration–fold pairs completed by every method in that column. Entries are median pair RMSE in dB, averaged across matched folds within each configuration and then summarized by the median across configurations.
@@ -56,6 +68,23 @@ Median RMSE (dB) across three splits. A dash marks an unavailable task.
 | Rectangular cardboard box | 0.5 m | 2.013 | 2.022 | 2.288 | 2.129 | 2.063 |
 | Rectangular cardboard box | 0.7 m | 1.392 | 1.411 | 1.605 | 1.510 | 1.413 |
 | Triangular cardboard box | 0.5 m | 2.035 | 2.053 | 2.163 | 2.032 | 1.936 |
+
+## ExtraTrees-PCA MAE by configuration
+
+Each cell gives the mean and sample standard deviation of the MAE across the three frozen splits. Each split's MAE is measured in dB over its held-out direction pairs and all 256 bands. A dash marks a task without a valid split for that configuration.
+
+| Configuration | Held incident | Held receiver | Sparse 10% | Sparse 20% | Sparse 40% |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Absorber panel · 0.5 m | 0.973 ± 0.182 | 1.062 ± 0.399 | 1.292 ± 0.027 | 1.248 ± 0.007 | 1.050 ± 0.126 |
+| PLA cube · 0.5 m | 0.641 ± 0.016 | 0.674 ± 0.173 | 1.163 ± 0.035 | 0.961 ± 0.035 | 0.753 ± 0.063 |
+| PLA cube · 0.7 m | 0.417 ± 0.010 | 0.440 ± 0.077 | 0.986 ± 0.009 | 0.875 ± 0.068 | 0.536 ± 0.077 |
+| Steel plate · 0.5 m | 0.690 ± 0.186 | 0.778 ± 0.355 | 1.110 ± 0.022 | 1.037 ± 0.077 | 0.824 ± 0.046 |
+| Steel plate · 0.7 m | 0.455 ± 0.096 | 0.511 ± 0.170 | 0.909 ± 0.003 | 0.754 ± 0.020 | 0.538 ± 0.002 |
+| Steel sphere (200 mm) · 0.5 m | — | 1.103 ± 0.429 | — | 1.164 ± 0.009 | 1.138 ± 0.009 |
+| Steel sphere (360 mm) · 0.7 m | 1.127 ± 0.005 | 1.116 ± 0.008 | 1.419 ± 0.003 | 1.352 ± 0.003 | 1.261 ± 0.009 |
+| Rectangular cardboard box · 0.5 m | 1.566 ± 0.046 | 1.504 ± 0.037 | 1.671 ± 0.018 | 1.566 ± 0.012 | 1.519 ± 0.031 |
+| Rectangular cardboard box · 0.7 m | 1.071 ± 0.036 | 1.051 ± 0.005 | 1.182 ± 0.001 | 1.097 ± 0.002 | 1.043 ± 0.008 |
+| Triangular cardboard box · 0.5 m | 1.612 ± 0.112 | 1.560 ± 0.043 | 1.571 ± 0.007 | 1.463 ± 0.004 | 1.387 ± 0.007 |
 
 ## Train other baselines
 
