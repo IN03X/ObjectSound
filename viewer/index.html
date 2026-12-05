@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ObjectSound · Response Explorer</title>
-  <link rel="stylesheet" href="style.css?v=9">
+  <link rel="stylesheet" href="style.css?v=10">
   <script type="module" src="explorer.mjs?v=10"></script>
 </head>
 <body>
@@ -45,7 +45,7 @@
         <canvas id="chart" aria-label="Measured response in decibels by frequency"></canvas>
         <div class="audio-panel">
           <div class="clip-control">
-            <label>Audio <select id="audio-sample"><option value="piano-short.mp3">Piano</option><option value="cello-short.mp3">Cello</option><option value="song-short.mp3">Folk song</option></select></label>
+            <label>Audio <select id="audio-sample"><option value="piano-short.mp3">Piano</option><option value="cello-short.mp3">Cello</option></select></label>
             <button id="browse-audio" type="button" aria-label="Choose local audio file">File…</button>
           </div>
           <input id="audio-file" type="file" accept="audio/*,.wav,.mp3,.m4a,.aac,.flac,.ogg,.opus" hidden>
@@ -70,12 +70,7 @@
       <h2 id="coverage-title">Measurement coverage</h2>
       <div class="table-wrap"><table><thead><tr><th>Object configuration</th><th>Loudspeaker distance</th><th>Incident directions</th><th>Accepted records</th><th>Completion pairs</th></tr></thead><tbody id="coverage-rows"></tbody></table></div>
     </section>
-
-    <section id="paper" class="lower paper" aria-labelledby="paper-title">
-      <div><h2 id="paper-title">Directional responses in the paper</h2><p>Four measured examples from Figure 2. Red indicates enhancement and blue indicates attenuation.</p><a href="../README.md">Data and training ↗</a></div>
-      <figure><img src="assets/figure-2.png" loading="lazy" alt="Figure 2, four object response patterns with a shared enhancement and attenuation scale"></figure>
-    </section>
   </main>
-  <footer>ObjectSound · <a href="../docs/benchmarks.md">Benchmark results</a></footer>
+  <footer>ObjectSound · <a href="credits.html">Audio and font credits</a></footer>
 </body>
 </html>

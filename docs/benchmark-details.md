@@ -2,8 +2,6 @@
 
 Each cell shows median / P90 pair RMSE in dB, averaged across the matched folds. The fold counts are shown for each configuration. A dash indicates that no fold was jointly completed by all 16 methods for that configuration and task.
 
-[Aggregate results and training options](benchmarks.md) · [Measurement coverage](coverage.md)
-
 ## Absorber panel · 0.5 m
 
 | Spectrum | Predictor | Held incident | Held receiver | Sparse 10% | Sparse 20% | Sparse 40% |

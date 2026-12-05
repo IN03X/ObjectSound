@@ -1,5 +1,7 @@
 ![ObjectSound — a loudspeaker, a measured receiver, and the corresponding object response](docs/media/cover.jpg)
 
+- 3D Explorer: [Open the online preview](https://in03x.github.io/objectsound-demo/)
+
 **ObjectSound is a measured acoustic dataset of how objects change the sound reaching a microphone.** Each response compares the received magnitude with and without the object at matched loudspeaker and microphone directions.
 
 **7 objects · 10 configurations · 100 Hz–20 kHz**
@@ -10,9 +12,11 @@
 
 ## Visualization
 
-[Open the 3D explorer](https://in03x.github.io/objectsound-demo/) · [Local setup](docs/visualization.md)
+- 3D Explorer: [Open the online preview](https://in03x.github.io/objectsound-demo/)
 
 [![Select a loudspeaker and receiver direction, inspect the response, and compare original and filtered audio](docs/media/explorer.gif)](https://in03x.github.io/objectsound-demo/)
+
+- Local setup: [Run the explorer locally](docs/visualization.md)
 
 ## Download
 
@@ -33,7 +37,9 @@ python -m pip install -r requirements.txt
 - `responses_2048/` contains 88,258 processed responses at **2,048 frequency points**.
 - `responses_256/` contains **256-band** versions of the same measurements for the 76,835 direction pairs eligible for the benchmark.
 
-Download both ZIP files from the [private review release](https://github.com/IN03X/ObjectSound/releases/tag/review-v1) into `dataset/`, or use [GitHub CLI](https://cli.github.com/) after signing in with `gh auth login`.
+- Data download: [ObjectSound review release](https://github.com/IN03X/ObjectSound/releases/tag/review-v1)
+
+Extract both ZIP files into `dataset/`. To use [GitHub CLI](https://cli.github.com/), sign in with `gh auth login` and run the following commands.
 
 ```console
 gh release download review-v1 --repo IN03X/ObjectSound --pattern "objectsound-responses-*.zip" --dir dataset
@@ -41,7 +47,8 @@ python -m zipfile -e dataset/objectsound-responses-2048.zip dataset
 python -m zipfile -e dataset/objectsound-responses-256.zip dataset
 ```
 
-[Data layout and file formats](docs/data.md) · [Measurement coverage](docs/coverage.md)
+- Data layout: [File formats and fields](docs/data.md)
+- Measurement coverage: [Sampling grids by configuration](docs/coverage.md)
 
 <details>
 <summary>Repository and data layout</summary>
@@ -84,7 +91,9 @@ from objectsound import train_baseline
 scores = train_baseline("paperbox_0.5m_1152", task="sparse20", fold=0)
 ```
 
-[Benchmark tables and training options](docs/benchmarks.md)
+- Benchmarks: [Results and training options](docs/benchmarks.md)
+- ExtraTrees-PCA: [Results for each configuration](docs/benchmarks.md#extratrees-pca-by-configuration)
+- All 16 baselines: [Per-configuration comparison](docs/benchmark-details.md)
 
 ## Citation
 
@@ -92,4 +101,6 @@ Runbang Wang, Zhibin Lin, and Qiuqiang Kong. *ObjectSound: A Dataset of Measured
 
 ## License
 
-The code is planned for release under the [MIT License](https://opensource.org/license/mit). The dataset license is pending. [Demo credits](docs/visualization.md#credits)
+The code is available under the [MIT License](LICENSE). Measurement data licensing will be stated in the dataset release.
+
+- Audio and fonts: [Explorer credits](https://in03x.github.io/objectsound-demo/credits.html)

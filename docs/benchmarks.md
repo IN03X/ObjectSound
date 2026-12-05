@@ -40,8 +40,6 @@ This snapshot covers 2,095 of 2,304 eligible fits. Each column uses the configur
 | Kernel PCA | Kernel ridge | 1.675 | 1.881 | 1.841 | 1.808 | 1.783 |
 | Matched configuration–fold pairs |  | 19 | 19 | 17 | 18 | 18 |
 
-[All 16 baselines by configuration](benchmark-details.md) · [Measurement coverage](coverage.md)
-
 ## ExtraTrees-PCA by configuration
 
 Median RMSE (dB) across three splits. A dash marks an unavailable task.

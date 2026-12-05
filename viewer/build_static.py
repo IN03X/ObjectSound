@@ -18,11 +18,11 @@ def write_json(path, data):
     path.write_text(json.dumps(data, separators=(",", ":"), allow_nan=False), encoding="utf-8")
 
 
-def build(data, output, repository):
+def build(data, output):
     dataset = Dataset(data)
     output.mkdir()
     shutil.copytree(VIEWER / "assets", output / "assets")
-    for name in ("style.css", "listen.mjs", "world.mjs", "static-data.mjs"):
+    for name in ("index.html", "credits.html", "style.css", "listen.mjs", "world.mjs", "static-data.mjs"):
         shutil.copyfile(VIEWER / name, output / name)
     script = (VIEWER / "explorer.mjs").read_text(encoding="utf-8")
     script, edits = re.subn(
@@ -33,12 +33,6 @@ def build(data, output, repository):
     if edits != 1:
         raise ValueError("Expected one measurement transport in the explorer.")
     (output / "explorer.mjs").write_text(script, encoding="utf-8")
-    page = (VIEWER / "index.html").read_text(encoding="utf-8")
-    page = page.replace("../README.md", repository)
-    page = page.replace("../docs/benchmarks.md", repository + "/blob/main/docs/benchmarks.md")
-    page = page.replace("</footer>", f' · <a href="{repository}/blob/main/docs/visualization.md#credits">'
-                       "Audio credits</a></footer>")
-    (output / "index.html").write_text(page, encoding="utf-8")
 
     index = dataset.index()
     total = 0
@@ -71,6 +65,5 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data-dir", type=Path, default=Path("dataset"))
     parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--repository", default="https://github.com/IN03X/ObjectSound")
     args = parser.parse_args()
-    build(args.data_dir, args.output, args.repository.rstrip("/"))
+    build(args.data_dir, args.output)

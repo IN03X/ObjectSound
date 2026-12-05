@@ -15,5 +15,3 @@ The 10 configurations use different sampling grids. A nominal slot is a schedule
 | Rectangular cardboard box · 0.7 m | 11,520 | 11,520 | 10,080 | 120 | 84 |
 | Triangular cardboard box · 0.5 m | 9,216 | 9,215 | 8,063 | 96 | 83–84 |
 | **Total** | **91,392** | **88,258** | **76,835** | | |
-
-[Data layout](data.md) · [Benchmark results](benchmarks.md)

@@ -15,5 +15,3 @@ The full package retains all accepted recordings at the 90° receiver pole. Thes
 Use `resolution=2048` with `read_response()` to read the full spectrum. If an angle query matches multiple recordings, the reader lists the corresponding IDs. Pass one as `measurement_id` to select it. The CLI accepts `--resolution 2048` and `--measurement-id`.
 
 `train/benchmark-splits.npz` stores the train, validation, and test indices and baseline settings for each benchmark split. The indices select rows from the corresponding response NPZ in `responses_256/`.
-
-[Measurement coverage](coverage.md)
