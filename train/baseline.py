@@ -11,12 +11,7 @@ from reader.responses import _load_field
 SPLITS = Path(__file__).with_name("benchmark-splits.npz")
 
 
-def train_baseline(configuration, *, task="sparse20", fold=0, data_dir="dataset"):
-    """Fit ExtraTrees-PCA on the stored training rows and return held-out RMSE in dB."""
-    from sklearn.decomposition import PCA
-    from sklearn.ensemble import ExtraTreesRegressor
-    from threadpoolctl import threadpool_limits
-
+def _read_split(configuration, task, fold):
     with np.load(SPLITS, allow_pickle=False) as stored:
         recipes = json.loads(stored['recipes'].item())
         matches = [r for r in recipes if (r['configuration'], r['task'], r['fold'])
@@ -24,11 +19,23 @@ def train_baseline(configuration, *, task="sparse20", fold=0, data_dir="dataset"
         if len(matches) != 1:
             raise ValueError('No frozen split for the requested configuration, task and fold.')
         recipe = matches[0]
-        fit, test = stored[recipe['fit']], stored[recipe['test']]
+        return recipe, tuple(stored[recipe[role]] for role in ('fit', 'val', 'test'))
 
-    field = _load_field(data_dir, configuration)
+
+def _features(field):
     relative = np.deg2rad(field['angles_deg'][:, 3] - field['recorded_R_deg'])
-    features = np.c_[field['inc_xyz'], field['out_xyz'], np.cos(relative), np.sin(relative)]
+    return np.c_[field['inc_xyz'], field['out_xyz'], np.cos(relative), np.sin(relative)]
+
+
+def train_baseline(configuration, *, task="sparse20", fold=0, data_dir="dataset"):
+    """Fit ExtraTrees-PCA on the stored training rows and return held-out RMSE in dB."""
+    from sklearn.decomposition import PCA
+    from sklearn.ensemble import ExtraTreesRegressor
+    from threadpoolctl import threadpool_limits
+
+    recipe, (fit, _, test) = _read_split(configuration, task, fold)
+    field = _load_field(data_dir, configuration)
+    features = _features(field)
     targets = field['y256']
     train_targets = targets[fit]
     mean = train_targets.astype(np.float64).mean(axis=0)

@@ -84,7 +84,7 @@ from objectsound import train_baseline
 scores = train_baseline("paperbox_0.5m_1152", task="sparse20", fold=0)
 ```
 
-[Benchmark results and split options](docs/benchmarks.md)
+[Benchmark tables and training options](docs/benchmarks.md)
 
 ## Citation
 

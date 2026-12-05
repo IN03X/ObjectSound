@@ -1,46 +1,46 @@
 # Benchmarks
 
-Directional interpolation holds out an incident or receiver sector. Sparse pair completion holds out pairs whose directions are both represented in the observed pairs. The reference predicts the median training spectrum.
+Directional interpolation holds out a complete incident or receiver sector. Sparse pair completion holds out direction pairs whose two directions occur in the fit set. The reference predicts the median fit spectrum. Pair RMSE is computed over all 256 bands from 100 Hz to 20 kHz.
 
 ## ExtraTrees-PCA
 
-Median RMSE (dB), summarized across the three splits per configuration and then across configurations.
+The table covers all eligible configurations. Each statistic is summarized by the median across folds within a configuration and then across configurations.
 
-| Task | Configurations | Reference | ExtraTrees-PCA |
-| --- | ---: | ---: | ---: |
-| Held incident sector | 9 | 1.785 | **1.197** |
-| Held receiver sector | 10 | 1.792 | **1.292** |
-| Sparse pairs · 10% observed | 9 | 1.839 | **1.605** |
-| Sparse pairs · 20% observed | 10 | 1.837 | **1.628** |
-| Sparse pairs · 40% observed | 10 | 1.835 | **1.356** |
+| Task | Configurations | Reference median | ExtraTrees-PCA median | Reference P90 | ExtraTrees-PCA P90 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Held incident sector | 9 | 1.785 | 1.197 | 3.933 | 2.427 |
+| Held receiver sector | 10 | 1.792 | 1.292 | 4.025 | 2.341 |
+| Sparse pairs · 10% observed | 9 | 1.839 | 1.605 | 4.014 | 3.329 |
+| Sparse pairs · 20% observed | 10 | 1.837 | 1.628 | 3.990 | 3.026 |
+| Sparse pairs · 40% observed | 10 | 1.835 | 1.356 | 3.986 | 2.843 |
+
+RMSE is reported in dB.
 
 ## 16 baseline combinations
 
-Median RMSE (dB) on the configuration and split combinations completed by all 16 baselines in the current partial snapshot. Each column uses its own shared set.
+This snapshot covers 2,095 of 2,304 eligible fits. Each column uses the configuration–fold pairs completed by every method in that column. Entries are median pair RMSE in dB, averaged across matched folds within each configuration and then summarized by the median across configurations.
 
 | Spectrum | Predictor | Held incident | Held receiver | Sparse 10% | Sparse 20% | Sparse 40% |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
-| Raw bands | ExtraTrees | 1.036 | 1.162 | 1.522 | 1.417 | 1.090 |
-| Raw bands | Random forest | 1.048 | 1.204 | 1.638 | 1.516 | 1.250 |
-| Raw bands | CatBoost | 1.530 | 1.742 | 1.754 | 1.704 | 1.614 |
-| Raw bands | Kernel ridge | 1.694 | 2.075 | 1.825 | 1.814 | 1.759 |
-| PCA | ExtraTrees | 1.038 | 1.164 | 1.520 | 1.417 | 1.097 |
-| PCA | Random forest | 1.048 | 1.202 | 1.635 | 1.514 | 1.255 |
-| PCA | CatBoost | 1.530 | 1.742 | 1.759 | 1.703 | 1.614 |
-| PCA | Kernel ridge | 1.703 | 2.088 | 1.809 | 1.801 | 1.767 |
-| DCT | ExtraTrees | 1.040 | 1.164 | 1.521 | 1.414 | 1.096 |
-| DCT | Random forest | 1.048 | 1.200 | 1.635 | 1.516 | 1.256 |
-| DCT | CatBoost | 1.530 | 1.739 | 1.757 | 1.704 | 1.614 |
-| DCT | Kernel ridge | 1.707 | 2.083 | 1.804 | 1.761 | 1.750 |
-| Kernel PCA | ExtraTrees | 1.026 | 1.191 | 1.535 | 1.418 | 1.099 |
-| Kernel PCA | Random forest | 1.056 | 1.208 | 1.619 | 1.500 | 1.241 |
-| Kernel PCA | CatBoost | 1.530 | 1.727 | 1.740 | 1.700 | 1.603 |
-| Kernel PCA | Kernel ridge | 1.675 | 1.927 | 1.841 | 1.808 | 1.783 |
-| Shared configuration × split count | | 15 | 16 | 15 | 15 | 15 |
+| Raw bands | ExtraTrees | 0.913 | 0.995 | 1.522 | 1.417 | 1.090 |
+| Raw bands | Random forest | 0.980 | 1.049 | 1.638 | 1.516 | 1.250 |
+| Raw bands | CatBoost | 1.530 | 1.620 | 1.754 | 1.704 | 1.614 |
+| Raw bands | Kernel ridge | 1.694 | 1.971 | 1.825 | 1.814 | 1.759 |
+| PCA | ExtraTrees | 0.907 | 0.997 | 1.520 | 1.417 | 1.097 |
+| PCA | Random forest | 0.979 | 1.046 | 1.635 | 1.515 | 1.255 |
+| PCA | CatBoost | 1.530 | 1.620 | 1.759 | 1.703 | 1.614 |
+| PCA | Kernel ridge | 1.703 | 1.983 | 1.809 | 1.801 | 1.767 |
+| DCT | ExtraTrees | 0.908 | 0.994 | 1.521 | 1.414 | 1.096 |
+| DCT | Random forest | 0.980 | 1.045 | 1.635 | 1.516 | 1.256 |
+| DCT | CatBoost | 1.530 | 1.617 | 1.757 | 1.704 | 1.614 |
+| DCT | Kernel ridge | 1.707 | 1.985 | 1.804 | 1.761 | 1.750 |
+| Kernel PCA | ExtraTrees | 0.889 | 1.010 | 1.535 | 1.418 | 1.099 |
+| Kernel PCA | Random forest | 0.929 | 1.038 | 1.619 | 1.500 | 1.241 |
+| Kernel PCA | CatBoost | 1.530 | 1.597 | 1.740 | 1.700 | 1.603 |
+| Kernel PCA | Kernel ridge | 1.675 | 1.881 | 1.841 | 1.808 | 1.783 |
+| Matched configuration–fold pairs |  | 19 | 19 | 17 | 18 | 18 |
 
-[Per-configuration results for all 16 baselines (CSV)](matched_all16_per_configuration.csv)
-
-[Aggregate results (CSV)](matched_all16_matrix.csv)
+[All 16 baselines by configuration](benchmark-details.md) · [Measurement coverage](coverage.md)
 
 ## ExtraTrees-PCA by configuration
 
@@ -59,11 +59,21 @@ Median RMSE (dB) across three splits. A dash marks an unavailable task.
 | Rectangular cardboard box | 0.7 m | 1.392 | 1.411 | 1.605 | 1.510 | 1.413 |
 | Triangular cardboard box | 0.5 m | 2.035 | 2.053 | 2.163 | 2.032 | 1.936 |
 
-## Run another split
+## Train other baselines
 
-```python
-from objectsound import train_baseline
-scores = train_baseline("paperbox_0.5m_1152", task="heldreceiver", fold=1)
+Pass a spectrum representation and a predictor to use the same frozen splits.
+
+```console
+python objectsound.py train paperbox_0.5m_1152 --task sparse20 --fold 0 --representation dct --predictor random-forest
 ```
 
-Tasks are `heldincident`, `heldreceiver`, `sparse10`, `sparse20`, and `sparse40`. Folds are numbered 0–2. The runner uses the saved fit and test rows and the selected hyperparameters. The split archive includes validation rows for new model selection.
+| Setting | Options |
+| --- | --- |
+| Representation | `raw`, `pca`, `dct`, `kernel-pca` |
+| Predictor | `extra-trees`, `random-forest`, `catboost`, `kernel-ridge` |
+| Task | `heldincident`, `heldreceiver`, `sparse10`, `sparse20`, `sparse40` |
+| Fold | `0`, `1`, `2` |
+
+For CatBoost, install `catboost==1.2.10`. The comparison used `--catboost-device GPU`. The default uses CPU.
+
+The matrix runner chooses settings on validation rows and scores the held-out rows. To use the saved ExtraTrees-PCA settings in the first table, omit the representation and predictor options.

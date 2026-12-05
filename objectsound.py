@@ -10,7 +10,14 @@ from train.baseline import train_baseline
 from viewer.serve import serve as view
 
 
-__all__ = ["read_response", "train_baseline", "view"]
+__all__ = ["read_response", "train_baseline", "train_model", "view"]
+
+
+def train_model(*args, **kwargs):
+    """Train a representation and predictor from the benchmark matrix."""
+    from train.matrix import train_model as fit_matrix_model
+
+    return fit_matrix_model(*args, **kwargs)
 
 
 def main():
@@ -30,6 +37,9 @@ def main():
     train.add_argument("configuration")
     train.add_argument("--task", default="sparse20", choices=["heldincident", "heldreceiver", "sparse10", "sparse20", "sparse40"])
     train.add_argument("--fold", default=0, type=int, choices=range(3))
+    train.add_argument("--representation", choices=("raw", "pca", "dct", "kernel-pca"))
+    train.add_argument("--predictor", choices=("extra-trees", "random-forest", "catboost", "kernel-ridge"))
+    train.add_argument("--catboost-device", choices=("CPU", "GPU"), default="CPU")
 
     explorer = commands.add_parser("view", parents=[common], help="Start the local 3D explorer")
     explorer.add_argument("--port", default=8059, type=int)
@@ -45,7 +55,14 @@ def main():
             writer.writerow(("frequency_hz", "response_db"))
             writer.writerows(zip(hz.tolist(), db.tolist()))
         elif args.command == "train":
-            result = train_baseline(args.configuration, task=args.task, fold=args.fold, data_dir=args.data_dir)
+            options = dict(task=args.task, fold=args.fold, data_dir=args.data_dir)
+            if args.representation or args.predictor:
+                result = train_model(
+                    args.configuration, **options, representation=args.representation or "pca",
+                    predictor=args.predictor or "extra-trees", catboost_device=args.catboost_device,
+                )
+            else:
+                result = train_baseline(args.configuration, **options)
             print(json.dumps(result, indent=2))
         else:
             view(args.data_dir, args.port)
